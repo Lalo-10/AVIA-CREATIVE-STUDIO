@@ -1,0 +1,1802 @@
+/* =========================================================
+   AVIA CREATIVE STUDIO — GLOBAL STYLES
+   ========================================================= */
+
+
+/* =========================================================
+   01. VARIABLES GLOBALES
+   ========================================================= */
+
+:root {
+
+    --avia-black: #17191C;
+    --avia-bone: #E8E2D8;
+    --avia-silver: #C5C8C9;
+    --avia-steel: #777E83;
+    --avia-white: #F4F4F1;
+
+    --bg: var(--avia-black);
+    --bg2: #202226;
+
+    --text: var(--avia-bone);
+    --secondary: var(--avia-silver);
+
+    --border: rgba(232, 226, 216, .16);
+
+    --display: "Cormorant Garamond", serif;
+    --body: "Manrope", sans-serif;
+
+    --pad: 7%;
+    --max: 1400px;
+
+    --ease: .35s ease;
+}
+
+
+/* =========================================================
+   02. RESET Y ESTILOS GENERALES
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+::selection {
+    background: var(--avia-bone);
+    color: var(--avia-black);
+}
+
+
+/* =========================================================
+   03. TIPOGRAFÍA GENERAL
+   ========================================================= */
+
+h1,
+h2,
+h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    line-height: 1.04;
+    color: var(--avia-bone);
+}
+
+h1 {
+    font-size: clamp(3.6rem, 8.2vw, 8.3rem);
+    letter-spacing: -.045em;
+}
+
+h2 {
+    font-size: clamp(2.8rem, 5.4vw, 5.9rem);
+    letter-spacing: -.035em;
+}
+
+h1 em,
+h2 em {
+    font-style: italic;
+    color: var(--avia-silver);
+}
+
+p {
+    color: var(--secondary);
+    line-height: 1.85;
+}
+
+.eyebrow {
+    font-size: .7rem;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+    color: var(--avia-steel);
+}
+
+
+/* =========================================================
+   04. CONTENEDORES GENERALES
+   ========================================================= */
+
+.section-wrap {
+    width: min(calc(100% - var(--pad) * 2), var(--max));
+    margin-inline: auto;
+}
+
+
+/* =========================================================
+   05. HEADER / NAVEGACIÓN
+   ========================================================= */
+
+.site-header {
+
+    height: 90px;
+    padding: 0 var(--pad);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: fixed;
+    inset: 0 0 auto;
+
+    z-index: 1000;
+
+    background: rgba(23, 25, 28, .78);
+    backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid transparent;
+
+    transition:
+        height var(--ease),
+        background var(--ease),
+        border var(--ease);
+}
+
+
+/* Header al desplazarse */
+
+.site-header.scrolled {
+
+    height: 72px;
+
+    background: rgba(23, 25, 28, .97);
+
+    border-bottom-color: var(--border);
+
+}
+
+
+/* =========================================================
+   06. LOGOTIPO
+   ========================================================= */
+
+.brand {
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    z-index: 1002;
+
+}
+
+.brand-name {
+
+    font-family: var(--display);
+    font-size: 2.25rem;
+    letter-spacing: .07em;
+    line-height: .9;
+
+}
+
+.brand-subtitle {
+
+    font-size: .56rem;
+    letter-spacing: .28em;
+    color: var(--secondary);
+
+}
+
+
+/* =========================================================
+   07. MENÚ DE NAVEGACIÓN
+   ========================================================= */
+
+.main-nav {
+
+    display: flex;
+    align-items: center;
+    gap: 38px;
+
+}
+
+.main-nav a {
+
+    font-size: .78rem;
+    letter-spacing: .04em;
+
+    color: var(--secondary);
+
+    position: relative;
+
+    transition: color var(--ease);
+
+}
+
+
+/* Línea inferior animada */
+
+.main-nav a:after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    height: 1px;
+    width: 0;
+
+    background: var(--avia-bone);
+
+    transition: width var(--ease);
+
+}
+
+
+/* Hover y página activa */
+
+.main-nav a:hover,
+.main-nav a.active {
+
+    color: var(--avia-bone);
+
+}
+
+.main-nav a:hover:after,
+.main-nav a.active:after {
+
+    width: 100%;
+
+}
+
+
+/* =========================================================
+   08. BOTÓN MENÚ RESPONSIVE
+   ========================================================= */
+
+.menu-toggle {
+
+    display: none;
+
+    width: 42px;
+    height: 42px;
+
+    background: transparent;
+    border: 1px solid var(--border);
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: 6px;
+
+    cursor: pointer;
+
+    z-index: 1002;
+
+}
+
+.menu-toggle span {
+
+    width: 18px;
+    height: 1px;
+
+    background: var(--avia-bone);
+
+    transition: transform var(--ease);
+
+}
+
+
+/* Animación del botón */
+
+.menu-toggle.active span:first-child {
+
+    transform: translateY(3.5px) rotate(45deg);
+
+}
+
+.menu-toggle.active span:last-child {
+
+    transform: translateY(-3.5px) rotate(-45deg);
+
+}
+
+
+/* =========================================================
+   09. HERO / PORTADA PRINCIPAL
+   ========================================================= */
+
+.hero {
+
+    min-height: 100vh;
+
+    padding: 155px var(--pad) 80px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 60px;
+
+}
+
+
+/* Contenido de portada */
+
+.hero-content {
+
+    max-width: 1000px;
+
+}
+
+.hero .eyebrow {
+
+    margin-bottom: 27px;
+
+}
+
+.hero h1 {
+
+    margin-bottom: 28px;
+
+}
+
+
+/* Descripción */
+
+.description {
+
+    max-width: 590px;
+
+    font-size: 1rem;
+
+    margin-bottom: 32px;
+
+}
+
+
+/* =========================================================
+   10. ENLACES DE TEXTO
+   ========================================================= */
+
+.text-link {
+
+    display: inline-block;
+
+    font-size: .72rem;
+    letter-spacing: .08em;
+
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid var(--avia-steel);
+
+    transition:
+        color var(--ease),
+        border-color var(--ease);
+
+}
+
+.text-link:hover {
+
+    color: var(--secondary);
+    border-color: var(--avia-bone);
+
+}
+
+
+/* =========================================================
+   11. HERO MEDIA / VIDEO
+   ========================================================= */
+
+.hero-media {
+
+    height: min(58vw, 760px);
+    min-height: 320px;
+
+    position: relative;
+    overflow: hidden;
+
+    background: var(--bg2);
+
+}
+
+.hero-media video {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: .88;
+
+}
+
+
+/* Overlay del video */
+
+.hero-media:after {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(23, 25, 28, .36),
+        transparent 38%
+    );
+
+    pointer-events: none;
+
+}
+
+
+/* Texto sobre el video */
+
+.media-caption {
+
+    position: absolute;
+
+    left: 24px;
+    bottom: 24px;
+
+    z-index: 2;
+
+    font-size: .65rem;
+    letter-spacing: .14em;
+
+    color: var(--avia-bone);
+
+}
+
+
+/* =========================================================
+   12. SECCIÓN INTRO / SOBRE AVIA
+   ========================================================= */
+
+.intro {
+
+    padding: 145px 0;
+
+}
+
+.intro > .eyebrow {
+
+    margin-bottom: 50px;
+
+}
+
+
+/* Distribución de contenido */
+
+.intro-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 9%;
+
+    align-items: start;
+
+}
+
+.intro-grid h2 {
+
+    max-width: 560px;
+
+}
+
+.intro-grid > div {
+
+    max-width: 610px;
+
+}
+
+
+/* Párrafos */
+
+.intro-grid p {
+
+    margin-bottom: 22px;
+
+}
+
+
+/* Enlace */
+
+.intro-grid .text-link {
+
+    margin-top: 18px;
+
+}
+
+
+/* =========================================================
+   13. PROYECTOS DESTACADOS
+   ========================================================= */
+
+.featured {
+
+    padding: 120px 0;
+
+    background: #1D1F22;
+
+}
+
+.featured .eyebrow {
+
+    margin-bottom: 28px;
+
+}
+
+.featured h2 {
+
+    margin-bottom: 55px;
+
+}
+
+
+/* Grid de proyectos */
+
+.featured-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 24px;
+
+    margin-bottom: 40px;
+
+}
+
+
+/* Tarjetas */
+
+.project-tile {
+
+    display: block;
+
+    position: relative;
+    overflow: hidden;
+
+    background: var(--bg2);
+
+}
+
+
+/* Imágenes */
+
+.project-tile img {
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+    transition:
+        transform .8s,
+        opacity .5s;
+
+}
+
+
+/* Hover */
+
+.project-tile:hover img {
+
+    transform: scale(1.025);
+    opacity: .82;
+
+}
+
+
+/* Texto de proyectos */
+
+.project-tile span {
+
+    position: absolute;
+
+    left: 22px;
+    bottom: 22px;
+
+    font-size: .65rem;
+    letter-spacing: .14em;
+
+}
+
+
+/* =========================================================
+   14. SERVICIOS — VISTA PREVIA
+   ========================================================= */
+
+.services-preview {
+
+    padding: 130px 0;
+
+}
+
+.services-preview > .eyebrow {
+
+    margin-bottom: 28px;
+
+}
+
+.services-preview h2 {
+
+    margin-bottom: 55px;
+
+}
+
+
+/* Lista de servicios */
+
+.service-list {
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+/* Elementos de la lista */
+
+.service-list a {
+
+    display: grid;
+
+    grid-template-columns: 70px 1fr 30px;
+
+    gap: 20px;
+
+    align-items: center;
+
+    padding: 24px 0;
+
+    border-bottom: 1px solid var(--border);
+
+    transition: padding var(--ease);
+
+}
+
+
+/* Numeración */
+
+.service-list a span {
+
+    font-size: .7rem;
+    color: var(--avia-steel);
+
+}
+
+
+/* Nombre del servicio */
+
+.service-list a strong {
+
+    font-size: 1.05rem;
+    font-weight: 400;
+
+}
+
+
+/* Flecha */
+
+.service-list a b {
+
+    font-weight: 400;
+    color: var(--secondary);
+
+}
+
+
+/* Hover */
+
+.service-list a:hover {
+
+    padding-left: 10px;
+
+}
+
+
+/* =========================================================
+   15. CTA / LLAMADO A LA ACCIÓN
+   ========================================================= */
+
+.home-cta {
+
+    padding: 140px 0;
+
+    text-align: center;
+
+}
+
+.home-cta .eyebrow {
+
+    margin-bottom: 28px;
+
+}
+
+.home-cta h2 {
+
+    margin-bottom: 38px;
+
+}
+
+
+/* =========================================================
+   16. BOTONES GENERALES
+   ========================================================= */
+
+.button {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px 27px;
+
+    background: var(--avia-bone);
+    color: var(--avia-black);
+
+    border: 1px solid var(--avia-bone);
+
+    font-size: .7rem;
+    letter-spacing: .08em;
+
+    transition:
+        background var(--ease),
+        color var(--ease),
+        transform var(--ease);
+
+}
+
+
+/* Hover */
+
+.button:hover {
+
+    background: transparent;
+
+    color: var(--avia-bone);
+
+    transform: translateY(-3px);
+
+}
+
+
+/* =========================================================
+   17. FOOTER
+   ========================================================= */
+
+.footer {
+
+    padding: 55px var(--pad) 25px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+}
+
+
+/* Marca del footer */
+
+.footer-brand {
+
+    display: inline-flex;
+
+    flex-direction: column;
+
+    font-family: var(--display);
+    font-size: 2rem;
+    letter-spacing: .07em;
+
+    margin-bottom: 12px;
+
+}
+
+
+/* Subtítulo */
+
+.footer-brand span {
+
+    font-family: var(--body);
+
+    font-size: .58rem;
+    letter-spacing: .28em;
+
+    color: var(--secondary);
+
+}
+
+
+/* Texto */
+
+.footer > p {
+
+    font-size: .78rem;
+    color: var(--avia-steel);
+
+}
+
+
+/* =========================================================
+   18. FOOTER INFERIOR
+   ========================================================= */
+
+.footer-bottom {
+
+    margin-top: 35px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+
+    display: flex;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    font-size: .7rem;
+
+    color: var(--avia-steel);
+
+}
+
+.footer-bottom a {
+
+    color: var(--secondary);
+
+}
+
+
+/* =========================================================
+   19. ANIMACIONES REVEAL
+   ========================================================= */
+
+.reveal {
+
+    opacity: 0;
+
+    transform: translateY(26px);
+
+    transition:
+        opacity .85s ease,
+        transform .85s ease;
+
+}
+
+
+/* Elementos visibles */
+
+.reveal.visible {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* =========================================================
+   20. HERO DE PÁGINAS INTERNAS
+   ========================================================= */
+
+.page-hero {
+
+    padding-top: 185px;
+    padding-bottom: 95px;
+
+}
+
+.page-hero .eyebrow {
+
+    margin-bottom: 30px;
+
+}
+
+.page-hero h1 {
+
+    margin-bottom: 28px;
+
+}
+
+.page-hero .description {
+
+    max-width: 640px;
+
+}
+
+
+/* =========================================================
+   21. PORTAFOLIO
+   ========================================================= */
+
+.portfolio {
+
+    padding-bottom: 130px;
+
+}
+
+
+/* =========================================================
+   22. FILTROS DEL PORTAFOLIO
+   ========================================================= */
+
+.filter-bar {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 35px;
+
+}
+
+
+/* Botones de filtro */
+
+.filter-button {
+
+    border: 1px solid var(--border);
+
+    background: transparent;
+
+    color: var(--secondary);
+
+    padding: 10px 18px;
+
+    font-size: .72rem;
+
+    cursor: pointer;
+
+    transition:
+        background var(--ease),
+        color var(--ease);
+
+}
+
+
+/* Hover y filtro activo */
+
+.filter-button:hover,
+.filter-button.active {
+
+    background: var(--avia-bone);
+
+    color: var(--avia-black);
+
+    border-color: var(--avia-bone);
+
+}
+
+
+/* =========================================================
+   23. GRID DEL PORTAFOLIO
+   ========================================================= */
+
+.portfolio-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+}
+
+
+/* Tarjetas */
+
+.portfolio-card {
+
+    overflow: hidden;
+
+    background: var(--bg2);
+
+}
+
+
+/* Tarjetas ocultas */
+
+.portfolio-card.hidden {
+
+    display: none;
+
+}
+
+
+/* Imágenes */
+
+.portfolio-card img {
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    object-fit: cover;
+
+    transition: transform .7s;
+
+}
+
+
+/* Hover */
+
+.portfolio-card:hover img {
+
+    transform: scale(1.025);
+
+}
+
+
+/* Información */
+
+.portfolio-info {
+
+    padding: 22px 20px 25px;
+
+}
+
+
+/* Categoría */
+
+.portfolio-info span {
+
+    font-size: .65rem;
+    letter-spacing: .12em;
+
+    color: var(--avia-steel);
+
+}
+
+
+/* Título */
+
+.portfolio-info h2 {
+
+    font-size: 2rem;
+
+    margin-top: 8px;
+
+}
+
+
+/* Nota */
+
+.portfolio-note {
+
+    font-size: .75rem;
+
+    margin-top: 25px;
+
+    color: var(--avia-steel);
+
+}
+
+
+/* =========================================================
+   24. PÁGINA DE SERVICIOS
+   ========================================================= */
+
+.services-page {
+
+    padding-bottom: 130px;
+
+}
+
+
+/* Detalle de cada servicio */
+
+.service-detail {
+
+    display: grid;
+
+    grid-template-columns: 80px 1fr;
+
+    gap: 25px;
+
+    padding: 40px 0;
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+/* Numeración */
+
+.service-detail > span {
+
+    font-size: .7rem;
+
+    color: var(--avia-steel);
+
+}
+
+
+/* Títulos */
+
+.service-detail h2 {
+
+    font-size: clamp(2rem, 3.5vw, 3.8rem);
+
+    margin-bottom: 15px;
+
+}
+
+
+/* Descripciones */
+
+.service-detail p {
+
+    max-width: 760px;
+
+}
+
+
+/* =========================================================
+   25. PÁGINA DE CONTACTO
+   ========================================================= */
+
+.contact-layout {
+
+    padding-bottom: 140px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10%;
+
+}
+
+
+/* =========================================================
+   26. INTRODUCCIÓN DE CONTACTO
+   ========================================================= */
+
+.contact-intro .eyebrow {
+
+    margin-bottom: 25px;
+
+}
+
+.contact-intro h2 {
+
+    font-size: clamp(2.8rem, 5vw, 5rem);
+
+    margin-bottom: 25px;
+
+}
+
+.contact-intro > p:not(.eyebrow) {
+
+    max-width: 450px;
+
+}
+
+
+/* Enlaces */
+
+.contact-links {
+
+    display: flex;
+
+    gap: 25px;
+
+    flex-wrap: wrap;
+
+    margin-top: 35px;
+
+}
+
+.contact-links a {
+
+    font-size: .78rem;
+
+    border-bottom: 1px solid var(--avia-steel);
+
+    padding-bottom: 6px;
+
+}
+
+
+/* =========================================================
+   27. FORMULARIO DE CONTACTO
+   ========================================================= */
+
+.contact-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+
+/* Etiquetas */
+
+.contact-form label {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    font-size: .75rem;
+
+    color: var(--secondary);
+
+}
+
+
+/* Inputs, textarea y select */
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+
+    width: 100%;
+
+    background: var(--bg2);
+
+    border: 1px solid var(--border);
+
+    color: var(--avia-bone);
+
+    padding: 14px 15px;
+
+    border-radius: 0;
+
+    outline: none;
+
+}
+
+
+/* Focus */
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus {
+
+    border-color: var(--avia-silver);
+
+}
+
+
+/* Textarea */
+
+.contact-form textarea {
+
+    resize: vertical;
+
+}
+
+
+/* Opciones */
+
+.contact-form select option {
+
+    background: var(--bg2);
+
+}
+
+
+/* Botón */
+
+.contact-form .button {
+
+    align-self: flex-start;
+
+    cursor: pointer;
+
+}
+
+
+/* Nota */
+
+.form-note {
+
+    font-size: .7rem;
+
+    color: var(--avia-steel);
+
+}
+
+
+/* =========================================================
+   28. RESPONSIVE — TABLETS
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+    :root {
+
+        --pad: 5%;
+
+    }
+
+    .main-nav {
+
+        gap: 24px;
+
+    }
+
+    .hero {
+
+        padding-top: 145px;
+
+    }
+
+}
+
+
+/* =========================================================
+   29. RESPONSIVE — MÓVILES
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+
+    /* Variables */
+
+    :root {
+
+        --pad: 6%;
+
+    }
+
+
+    /* HEADER */
+
+    .site-header {
+
+        height: 76px;
+
+    }
+
+    .site-header.scrolled {
+
+        height: 68px;
+
+    }
+
+
+    /* LOGOTIPO */
+
+    .brand-name {
+
+        font-size: 1.9rem;
+
+    }
+
+    .brand-subtitle {
+
+        font-size: .52rem;
+
+    }
+
+
+    /* BOTÓN MENÚ */
+
+    .menu-toggle {
+
+        display: flex;
+
+    }
+
+
+    /* MENÚ RESPONSIVE */
+
+    .main-nav {
+
+        position: fixed;
+
+        inset: 0;
+
+        height: 100dvh;
+        width: 100%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+        align-items: center;
+
+        gap: 32px;
+
+        background: var(--avia-black);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .35s,
+            visibility .35s;
+
+        z-index: 1001;
+
+    }
+
+
+    /* Menú abierto */
+
+    .main-nav.active {
+
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+    }
+
+
+    /* Links del menú */
+
+    .main-nav a {
+
+        font-family: var(--display);
+
+        font-size: 2.6rem;
+
+        color: var(--avia-bone);
+
+    }
+
+
+    /* HERO */
+
+    .hero {
+
+        min-height: auto;
+
+        padding-top: 140px;
+        padding-bottom: 55px;
+
+        gap: 40px;
+
+    }
+
+    .hero h1 {
+
+        font-size: clamp(3.3rem, 14vw, 5.8rem);
+
+    }
+
+    .hero .description {
+
+        font-size: .9rem;
+
+    }
+
+
+    /* VIDEO */
+
+    .hero-media {
+
+        height: 65vw;
+        min-height: 250px;
+
+    }
+
+    .media-caption {
+
+        left: 14px;
+        bottom: 14px;
+
+        font-size: .55rem;
+
+    }
+
+
+    /* INTRO */
+
+    .intro {
+
+        padding: 90px 0;
+
+    }
+
+    .intro > .eyebrow {
+
+        margin-bottom: 35px;
+
+    }
+
+    .intro-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 32px;
+
+    }
+
+    .intro-grid h2 {
+
+        font-size: 3.5rem;
+
+    }
+
+
+    /* PROYECTOS DESTACADOS */
+
+    .featured {
+
+        padding: 85px 0;
+
+    }
+
+    .featured h2 {
+
+        font-size: 3.5rem;
+
+        margin-bottom: 35px;
+
+    }
+
+    .featured-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+
+    }
+
+    .project-tile img {
+
+        aspect-ratio: 4 / 3;
+
+    }
+
+
+    /* SERVICIOS */
+
+    .services-preview {
+
+        padding: 90px 0;
+
+    }
+
+    .services-preview h2 {
+
+        font-size: 3.5rem;
+
+        margin-bottom: 35px;
+
+    }
+
+
+    /* LISTA DE SERVICIOS */
+
+    .service-list a {
+
+        grid-template-columns: 40px 1fr 20px;
+
+        gap: 12px;
+
+        padding: 20px 0;
+
+    }
+
+    .service-list a strong {
+
+        font-size: .9rem;
+
+    }
+
+
+    /* CTA */
+
+    .home-cta {
+
+        padding: 100px 0;
+
+    }
+
+    .home-cta h2 {
+
+        font-size: 3.5rem;
+
+    }
+
+
+    /* FOOTER */
+
+    .footer {
+
+        padding: 45px var(--pad) 20px;
+
+    }
+
+    .footer-bottom {
+
+        flex-direction: column;
+
+        align-items: center;
+
+    }
+
+
+    /* HERO DE PÁGINAS */
+
+    .page-hero {
+
+        padding-top: 145px;
+        padding-bottom: 65px;
+
+    }
+
+    .page-hero h1 {
+
+        font-size: clamp(3.3rem, 14vw, 5.5rem);
+
+    }
+
+
+    /* PORTAFOLIO */
+
+    .portfolio {
+
+        padding-bottom: 90px;
+
+    }
+
+    .portfolio-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+
+    }
+
+    .portfolio-info h2 {
+
+        font-size: 1.8rem;
+
+    }
+
+
+    /* SERVICIOS */
+
+    .services-page {
+
+        padding-bottom: 90px;
+
+    }
+
+    .service-detail {
+
+        grid-template-columns: 38px 1fr;
+
+        gap: 12px;
+
+        padding: 28px 0;
+
+    }
+
+    .service-detail h2 {
+
+        font-size: 2.1rem;
+
+    }
+
+
+    /* CONTACTO */
+
+    .contact-layout {
+
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+
+        padding-bottom: 90px;
+
+    }
+
+    .contact-intro h2 {
+
+        font-size: 3.5rem;
+
+    }
+
+}
+
+
+/* =========================================================
+   30. RESPONSIVE — TELÉFONOS PEQUEÑOS
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .hero h1,
+    .page-hero h1 {
+
+        font-size: 3.15rem;
+
+    }
+
+    .intro-grid h2,
+    .featured h2,
+    .services-preview h2,
+    .home-cta h2 {
+
+        font-size: 3rem;
+
+    }
+
+    .button {
+
+        padding: 14px 18px;
+
+        font-size: .65rem;
+
+    }
+
+}
+
+
+/* =========================================================
+   31. ACCESIBILIDAD — MOVIMIENTO REDUCIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        transition-duration: .01ms !important;
+
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+    }
+
+    .reveal {
+
+        opacity: 1;
+
+        transform: none;
+
+    }
+
+}
